@@ -133,7 +133,7 @@ There is a Postman collection attached at ./CalculatorApi.postman_collection.jso
 
 ## Test coverage report
 
-### Backend - 60.9% coverage
+### Backend
 The coverage.out file is ignored in .gitignore; run the commands below to reproduce the report.
 
 ```bash 
@@ -144,10 +144,54 @@ go test -v -coverprofile="coverage.out" ./...
 go tool cover -func="coverage.out"
 ```
 
-### Frontend - 85% coverage
+Report
+```text
+calculator-app/cmd/api/main.go:16:              withCORS                0.0%
+calculator-app/cmd/api/main.go:30:              main                    0.0%
+calculator-app/internal/calc/calc.go:27:        ParseRat                100.0%
+calculator-app/internal/calc/calc.go:40:        FormatRat               57.1%
+calculator-app/internal/calc/calc.go:53:        trimTrailingZeros       100.0%
+calculator-app/internal/calc/calc.go:61:        Add                     0.0%
+calculator-app/internal/calc/calc.go:65:        Sub                     100.0%
+calculator-app/internal/calc/calc.go:69:        Mul                     100.0%
+calculator-app/internal/calc/calc.go:73:        Div                     100.0%
+calculator-app/internal/calc/calc.go:80:        Percent                 100.0%
+calculator-app/internal/calc/calc.go:87:        Pow                     47.8%
+calculator-app/internal/calc/calc.go:139:       Sqrt                    64.3%
+calculator-app/internal/calc/calc.go:166:       intSqrtExact            80.0%
+calculator-app/internal/httpx/handler.go:58:    isBinary                100.0%
+calculator-app/internal/httpx/handler.go:67:    writeJSON               100.0%
+calculator-app/internal/httpx/handler.go:73:    writeError              100.0%
+calculator-app/internal/httpx/handler.go:83:    HealthHandler           50.0%
+calculator-app/internal/httpx/handler.go:91:    CalculateHandler        77.4%
+total:                                          (statements)            60.9%
+```
+
+### Frontend
 
 ```bash
 npm run test -- --coverage
+```
+
+Report
+```text
+ % Coverage report from v8
+----------------------|---------|----------|---------|---------|--------------------
+File                  | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+----------------------|---------|----------|---------|---------|--------------------
+All files             |   85.86 |    69.01 |   90.47 |   85.86 |
+ src                  |       0 |        0 |       0 |       0 |
+  App.tsx             |       0 |        0 |       0 |       0 | 1-7
+  main.tsx            |       0 |        0 |       0 |       0 | 1-10
+ src/api              |   77.21 |    57.89 |     100 |   77.21 |
+  calculatorClient.ts |   77.21 |    57.89 |     100 |   77.21 | ...-37,61-66,78-83
+ src/components       |   91.97 |       84 |     100 |   91.97 |
+  Calculator.tsx      |   91.97 |       84 |     100 |   91.97 | 36-40,42-46,54-58
+ src/hooks            |   92.22 |    68.18 |     100 |   92.22 |
+  useCalculator.ts    |   92.22 |    68.18 |     100 |   92.22 | ...4,72-74,100-101
+ src/types            |     100 |    66.66 |     100 |     100 |
+  calculator.ts       |     100 |    66.66 |     100 |     100 | 57
+----------------------|---------|----------|---------|---------|--------------------
 ```
 
 ## AI Collaboration

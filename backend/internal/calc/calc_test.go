@@ -3,7 +3,6 @@ package calc
 import (
 	"errors"
 	"math/big"
-	"strings"
 	"testing"
 )
 
@@ -110,7 +109,7 @@ func TestRepeatingDecimalsAndExactRationals(t *testing.T) {
 	if tenThirds.RatString() != "10/3" {
 		t.Fatalf("expected exact rational 10/3, got %s", tenThirds.RatString())
 	}
-	if formatted := FormatRat(tenThirds, 4); !strings.HasPrefix(formatted, "3.3333") && formatted != "10/3" {
+	if formatted := FormatRat(tenThirds, 4); formatted != "3.3333" {
 		t.Fatalf("unexpected formatting for 10/3: %s", formatted)
 	}
 

@@ -37,10 +37,6 @@ func ParseRat(raw string) (*big.Rat, error) {
 	return r, nil
 }
 
-// FormatRat formats a *big.Rat cleanly for JSON output:
-//   - If it can be represented as a finite decimal with up to maxDecimals places without losing precision,
-//     it returns the trimmed decimal string (e.g. "0.3", "10.25", "10").
-//   - Otherwise (e.g. repeating decimals like 1/3), it returns the exact fraction string (e.g. "1/3").
 func FormatRat(r *big.Rat, maxDecimals int) string {
 	if r == nil {
 		return "0"
@@ -60,59 +56,6 @@ func trimTrailingZeros(s string) string {
 	}
 	s = strings.TrimRight(s, "0")
 	return strings.TrimRight(s, ".")
-}
-
-// This is the approach with no precision losses. It keeps the result as a fraction, but it makes
-// periodic decimals like 1/3 not representable as finite decimals. In this case the return would be
-// the fraction itself (e.g., "1/3"), which could confuse users. For simplicity and clarity purposes, I
-// decided not to use this approach and stick with the simpler method in FormatRat.
-// So I kept this function here to show how complex it would be to attack the trade-off of rounding periodic decimals.
-func formatExactDecimal(r *big.Rat, maxDecimals int) (string, bool) {
-	// Check if denominator is of the form 2^k * 5^m
-	den := new(big.Int).Set(r.Denom())
-	pow2 := 0
-	pow5 := 0
-
-	two := big.NewInt(2)
-	five := big.NewInt(5)
-	zero := big.NewInt(0)
-	mod := new(big.Int)
-
-	for {
-		new(big.Int).QuoRem(den, two, mod)
-		if mod.Cmp(zero) != 0 {
-			break
-		}
-		den.Quo(den, two)
-		pow2++
-	}
-	for {
-		new(big.Int).QuoRem(den, five, mod)
-		if mod.Cmp(zero) != 0 {
-			break
-		}
-		den.Quo(den, five)
-		pow5++
-	}
-
-	if den.Cmp(big.NewInt(1)) != 0 {
-		return "", false
-	}
-
-	neededDecimals := pow2
-	if pow5 > neededDecimals {
-		neededDecimals = pow5
-	}
-	if neededDecimals > maxDecimals {
-		return "", false
-	}
-
-	s := r.FloatString(neededDecimals)
-	if strings.Contains(s, ".") {
-		s = strings.TrimRight(s, "0")
-		s = strings.TrimRight(s, ".")
-	}
-	return s, true
 }
 
 func Add(a, b *big.Rat) (*big.Rat, error) {
@@ -157,7 +100,7 @@ func Pow(base, exp *big.Rat) (*big.Rat, error) {
 		}
 
 		// Guard against huge exponents causing runaway memory allocation
-		if n > 100000 || n < -100000 {
+		if n > maxIntExponent || n < -maxIntExponent {
 			return nil, ErrOverflowResult
 		}
 

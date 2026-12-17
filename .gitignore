@@ -1,0 +1,18 @@
+# Go
+backend/coverage.out
+backend/coverage
+backend/*.test
+*.exe
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+.env
+.env.local
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

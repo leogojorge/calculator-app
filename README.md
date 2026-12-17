@@ -64,6 +64,13 @@ Success response
 
 ## Running Locally
 
+Download the code and access the folder
+```bash
+git clone https://github.com/leogojorge/calculator-app.git
+
+cd calculator-app
+```
+
 ### Backend (Go — port `18080`)
 
 ```bash

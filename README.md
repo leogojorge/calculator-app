@@ -5,7 +5,10 @@ A high-precision full-stack calculator built with **Go** (standard library, `mat
 ## Architecture and Design Decisions
 
 * **Lossless numeric transport:** The HTTP contract uses string values for "a", "b", and "result" on POST /api/v1/calculate, parsing operands into *big.Rat on the backend to avoid binary floating-point drift during intermediate arithmetic.
-* **Simplicity and clarity over fraction output:** When formatting results up to the configured decimal limit (maxDecimals), repeating or non-terminating decimals (such as 23 / 3) are rounded to maxDecimals decimal places instead of returning a fraction string (like "23/3"). This prioritizes code maintainability and avoids confusing end users who expect standard decimal numbers in the response with the trade-off off losing precision only on periodic decimal results.
+* **Simplicity and clarity over fraction output:** Exact fractions such as `1/3` are formatted to a maximum of 18 decimal places with trailing zeros trimmed, rather than returning symbolic fraction strings in JSON responses (like "23/3"). This prioritizes code maintainability and avoids confusing end users who expect standard decimal numbers in the response with the trade-off of losing precision only on periodic decimal results.
+* **Fractional exponents (`pow`):** While basic arithmetic and integer exponents use exact arbitrary-precision rational math (`math/big.Rat`), fractional exponents (e.g., `9^0.5`) fall back to IEEE 754 `math.Pow` (`float64`). This is a deliberate trade-off to keep the implementation simple and fast, though it means fractional powers are subject to standard floating-point precision limits.
+* **Exponent bounds:** Integer exponents are capped at `[-100,000, 100,000]` to prevent excessive memory allocation and CPU usage (e.g., DoS via huge powers).
+* **Square root (`sqrt`):** The `b` operand is optional and rejected if provided when calling `sqrt` to keep the API contract strict and unambiguous.
 * **Supported operations:**
   * Binary operations: `add` (`+`), `sub` (`−`), `mul` (`×`), `div` (`÷`), `pow` (`^`), and `percent` (`%`, computed as `(a * b) / 100`).
   * Unary operation: `sqrt` (`√`), rejecting operand `"b"`.
@@ -22,15 +25,15 @@ A high-precision full-stack calculator built with **Go** (standard library, `mat
 ## API Endpoints
 
 * `GET /health` — Health check returning `200 OK` with `{"status":"ok"}`.
-* `POST /api/v1/calculate` — Executes a calculation using string operands. Exemples with `add` and `pow` operations
+* `POST /api/v1/calculate` — Executes a calculation using string operands. Examples with `add` and `pow` operations.
   
 ```bash 
 curl --location 'http://localhost:18080/api/v1/calculate' \
 --header 'Content-Type: application/json' \
 --data '{
     "operation": "add",
-    "a": "10",
-    "b": "2"
+    "a": "0.1",
+    "b": "0.2"
 }'
 ```
 Success response (`200 OK`):
@@ -64,7 +67,7 @@ Success response
 
 ## Running Locally
 
-Download the code and access the folder
+Clone the repository and enter the folder:
 ```bash
 git clone https://github.com/leogojorge/calculator-app.git
 
@@ -129,7 +132,8 @@ docker compose up --build
 There is a Postman collection attached at ./CalculatorApi.postman_collection.json with all the operations handled by the API.
 
 ## Test coverage report
-### Backend
+
+### Backend - 60.9% coverage
 The coverage.out file is ignored in .gitignore; run the commands below to reproduce the report.
 
 ```bash 
@@ -140,7 +144,7 @@ go test -v -coverprofile="coverage.out" ./...
 go tool cover -func="coverage.out"
 ```
 
-### Frontend
+### Frontend - 85% coverage
 
 ```bash
 npm run test -- --coverage

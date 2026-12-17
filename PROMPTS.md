@@ -8,7 +8,7 @@ This document outlines the key prompts, architectural discussions, and iterative
 
 * **Goal:** Choose the best numeric representation for high-precision API calculations without losing precision in repeating decimals or chained operations.
 * **Prompt Focus:** Compare the practical impact of Go's standard library `math/big.Rat` against `shopspring/decimal` for API operations (`add`, `sub`, `mul`, `div`, `pow`, `sqrt`, `percent`), focusing on calculation accuracy rather than currency conversion.
-* **Outcome:** Adopted **`math/big.Rat`** for zero-dependency portability, exact rational arithmetic (`1/3 * 3 == 1`), and explicit formatting control via `FormatRat`, using high-precision `big.Float` (256-bit) only where irrational results occur (`sqrt` of non-squares, non-integer `pow` with non-negative base).
+* **Outcome:** Adopted **`math/big.Rat`** for zero-dependency portability, exact rational arithmetic (`1/3 * 3 == 1`), and explicit formatting control via `FormatRat`, using high-precision big.Float (256-bit) for sqrt of non-squares, and falling back to IEEE 754 math.Pow (float64) for fractional exponents in pow.
 
 ---
 
@@ -56,6 +56,8 @@ This document outlines the key prompts, architectural discussions, and iterative
 * **Goal:** Resolve `"Request body must be valid JSON."` occurring when running `go run` and `npm run dev` separately.
 * **Prompt Focus:** Diagnose the raw decode error (`json: cannot unmarshal number into Go struct field CalculateRequest.a of type string`).
 * **Outcome:** Confirmed the backend was already updated to expect string operands while the running frontend bundle was still sending numeric JSON values, resolving the mismatch by syncing `types/calculator.ts` and `useCalculator.ts` and restarting the Vite dev server.
+
+---
 
 ## 6. Automated Senior Code Review Workflow (Custom AI Skill)
 

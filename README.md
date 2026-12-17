@@ -4,7 +4,8 @@ A high-precision full-stack calculator built with **Go** (standard library, `mat
 
 ## Architecture and Design Decisions
 
-* **Lossless numeric transport:** The HTTP contract uses `string` values for `"a"`, `"b"`, and `"result"` on `POST /api/v1/calculate`, parsing operands into `*big.Rat` on the backend to avoid binary floating-point drift.
+* **Lossless numeric transport:** The HTTP contract uses string values for "a", "b", and "result" on POST /api/v1/calculate, parsing operands into *big.Rat on the backend to avoid binary floating-point drift during intermediate arithmetic.
+* **Simplicity and clarity over fraction output:** When formatting results up to the configured decimal limit (maxDecimals), repeating or non-terminating decimals (such as 23 / 3) are rounded to maxDecimals decimal places instead of returning a fraction string (like "23/3"). This prioritizes code maintainability and avoids confusing end users who expect standard decimal numbers in the response with the trade-off off losing precision only on periodic decimal results.
 * **Supported operations:**
   * Binary operations: `add` (`+`), `sub` (`−`), `mul` (`×`), `div` (`÷`), `pow` (`^`), and `percent` (`%`, computed as `(a * b) / 100`).
   * Unary operation: `sqrt` (`√`), rejecting operand `"b"`.

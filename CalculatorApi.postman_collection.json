@@ -1,0 +1,240 @@
+{
+  "info": {
+    "_postman_id": "7d792e58-7ced-4c29-a4ff-08d8a80e8820",
+    "name": "CalculatorApi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "2881241",
+    "_collection_link": "https://go.postman.co/collection/2881241-7d792e58-7ced-4c29-a4ff-08d8a80e8820?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Add",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"operation\": \"add\",\r\n    \"a\": \"10\",\r\n    \"b\": \"2\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:18080/api/v1/calculate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "18080",
+          "path": [
+            "api",
+            "v1",
+            "calculate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sub",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"operation\": \"sub\",\r\n    \"a\": \"10\",\r\n    \"b\": \"2\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:18080/api/v1/calculate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "18080",
+          "path": [
+            "api",
+            "v1",
+            "calculate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Div",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"operation\": \"div\",\r\n    \"a\": \"10\",\r\n    \"b\": \"2\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:18080/api/v1/calculate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "18080",
+          "path": [
+            "api",
+            "v1",
+            "calculate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mul",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"operation\": \"mul\",\r\n    \"a\": \"10\",\r\n    \"b\": \"2\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:18080/api/v1/calculate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "18080",
+          "path": [
+            "api",
+            "v1",
+            "calculate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Pow",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"operation\": \"pow\",\r\n    \"a\": \"10\",\r\n    \"b\": \"2\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:18080/api/v1/calculate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "18080",
+          "path": [
+            "api",
+            "v1",
+            "calculate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sqrt",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"operation\": \"sqrt\",\r\n    \"a\": \"25\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:18080/api/v1/calculate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "18080",
+          "path": [
+            "api",
+            "v1",
+            "calculate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Percent",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"operation\": \"percent\",\r\n    \"a\": \"99\",\r\n    \"b\": \"25.5\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:18080/api/v1/calculate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "18080",
+          "path": [
+            "api",
+            "v1",
+            "calculate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Healthcheck",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:18080/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "18080",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

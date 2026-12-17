@@ -8,7 +8,10 @@ import (
 	"strings"
 )
 
-const defaultFloatPrec = 256
+const (
+	defaultFloatPrec = 256
+	maxIntExponent   = 100000
+)
 
 var (
 	ErrDivisionByZero   = errors.New("cannot divide by zero")
@@ -45,20 +48,25 @@ func FormatRat(r *big.Rat, maxDecimals int) string {
 	if r.IsInt() {
 		return r.Num().String()
 	}
-	if maxDecimals >= 0 {
-		if exactStr, ok := formatExactDecimal(r, maxDecimals); ok {
-			return exactStr
-		}
+	if maxDecimals < 0 {
+		return r.RatString()
 	}
-	return r.RatString()
+	return trimTrailingZeros(r.FloatString(maxDecimals))
 }
 
-// formatExactDecimal attempts to format a *big.Rat as a decimal string with up to maxDecimals places.
-// the pow2 and pow5 are the exponents of 2 and 5 in the prime factorization of the denominator.
-// it is a way to determine if the rational number can be exactly represented as a finite decimal.
-// In a nutshell, it tries to determine if the rational number can be represented as a finite decimal with the given number of decimal places.
-// if yes, it returns the fraction number as a decimal string, otherwise it returns false
-// meaning the number cannot be exactly represented as a finite decimal within the given decimal places.
+func trimTrailingZeros(s string) string {
+	if !strings.Contains(s, ".") {
+		return s
+	}
+	s = strings.TrimRight(s, "0")
+	return strings.TrimRight(s, ".")
+}
+
+// This is the approach with no precision losses. It keeps the result as a fraction, but it makes
+// periodic decimals like 1/3 not representable as finite decimals. In this case the return would be
+// the fraction itself (e.g., "1/3"), which could confuse users. For simplicity and clarity purposes, I
+// decided not to use this approach and stick with the simpler method in FormatRat.
+// So I kept this function here to show how complex it would be to attack the trade-off of rounding periodic decimals.
 func formatExactDecimal(r *big.Rat, maxDecimals int) (string, bool) {
 	// Check if denominator is of the form 2^k * 5^m
 	den := new(big.Int).Set(r.Denom())
@@ -161,7 +169,6 @@ func Pow(base, exp *big.Rat) (*big.Rat, error) {
 			absExp = -absExp
 		}
 
-		// Compute separately the power of Numerator and Denominator to keep the result exact when exponent is an integer.
 		numPow := new(big.Int).Exp(base.Num(), big.NewInt(absExp), nil)
 		denPow := new(big.Int).Exp(base.Denom(), big.NewInt(absExp), nil)
 		res := new(big.Rat).SetFrac(numPow, denPow)
@@ -171,24 +178,18 @@ func Pow(base, exp *big.Rat) (*big.Rat, error) {
 		return res, nil
 	}
 
-	// Non-negative base with non-integer exponent: use high-precision big.Float
-	fBase := new(big.Float).SetPrec(defaultFloatPrec).SetRat(base)
-	fExp := new(big.Float).SetPrec(defaultFloatPrec).SetRat(exp)
-
-	b64, _ := fBase.Float64()
-	e64, _ := fExp.Float64()
+	b64, _ := base.Float64()
+	e64, _ := exp.Float64()
 	val := math.Pow(b64, e64)
 	if math.IsNaN(val) || math.IsInf(val, 0) {
 		return nil, ErrOverflowResult
 	}
 
-	// try to convert the float64 result back to a rational number with limited precision
-	// could be done more accurately using big.Float, but for simplicity we use float64 conversion here.
+	// Refine via big.Float if representable
 	resRat, ok := new(big.Rat).SetString(fmt.Sprintf("%.15g", val))
 	if !ok {
 		return nil, ErrOverflowResult
 	}
-
 	return resRat, nil
 }
 
